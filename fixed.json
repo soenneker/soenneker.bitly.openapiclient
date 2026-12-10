@@ -5290,7 +5290,7 @@
           "BSDs"
         ],
         "summary": "Add a custom domain you own",
-        "description": "Add a domain you already own to an organization and queue it for DNS verification. Set prevalidate to true to check the domain without adding it. The caller must be an organization admin. Verification runs asynchronously and takes up to 24 hours, so read GET /custom_domains for the validation_status when your user returns. The request fails when another Bitly account already holds the domain.",
+        "description": "Add a domain you already own to an organization and queue it for DNS verification. Set prevalidate to true to check the domain without adding it. The caller must be an organization admin. Verification runs asynchronously and can take up to 48 hours, so read GET /custom_domains for the validation_status when your user returns. The request fails when another Bitly account already holds the domain.",
         "operationId": "ValidateCustomDomain",
         "requestBody": {
           "content": {
@@ -6815,6 +6815,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/InternalError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "TEMPORARILY_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemporarilyUnavailable"
                 }
               }
             }
@@ -17150,6 +17160,13 @@
           "upgrade_insecure_requests": {
             "type": "boolean"
           },
+          "is_complimentary": {
+            "type": "boolean",
+            "description": "true when Bitly registered this domain as the organization\u0027s complimentary domain"
+          },
+          "link_creation_status": {
+            "$ref": "#/components/schemas/CustomDomainBodyLinkCreationStatus"
+          },
           "ssl_cert": {
             "$ref": "#/components/schemas/PublicSslCert"
           }
@@ -21652,6 +21669,33 @@
             {
               "value": "error",
               "name": "Error"
+            }
+          ]
+        }
+      },
+      "CustomDomainBodyLinkCreationStatus": {
+        "enum": [
+          "enabled",
+          "preserve_access",
+          "disabled"
+        ],
+        "type": "string",
+        "description": "whether new links can be created on this domain. \u0060preserve_access\u0060 means the domain was chosen to keep at a scheduled downgrade; \u0060disabled\u0060 means it is over the plan\u0027s custom domain limit (existing links still redirect)",
+        "x-ms-enum": {
+          "name": "CustomDomainBodyLinkCreationStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "enabled",
+              "name": "Enabled"
+            },
+            {
+              "value": "preserve_access",
+              "name": "PreserveAccess"
+            },
+            {
+              "value": "disabled",
+              "name": "Disabled"
             }
           ]
         }

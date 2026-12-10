@@ -78,7 +78,7 @@ namespace Soenneker.Bitly.OpenApiClient.Custom_domains
             return await RequestAdapter.SendAsync<global::Soenneker.Bitly.OpenApiClient.Models.CustomDomains>(requestInfo, global::Soenneker.Bitly.OpenApiClient.Models.CustomDomains.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Add a domain you already own to an organization and queue it for DNS verification. Set prevalidate to true to check the domain without adding it. The caller must be an organization admin. Verification runs asynchronously and takes up to 24 hours, so read GET /custom_domains for the validation_status when your user returns. The request fails when another Bitly account already holds the domain.
+        /// Add a domain you already own to an organization and queue it for DNS verification. Set prevalidate to true to check the domain without adding it. The caller must be an organization admin. Verification runs asynchronously and can take up to 48 hours, so read GET /custom_domains for the validation_status when your user returns. The request fails when another Bitly account already holds the domain.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Bitly.OpenApiClient.Models.DomainValidate"/></returns>
         /// <param name="body">custom domain in validation queue</param>
@@ -138,7 +138,7 @@ namespace Soenneker.Bitly.OpenApiClient.Custom_domains
             return requestInfo;
         }
         /// <summary>
-        /// Add a domain you already own to an organization and queue it for DNS verification. Set prevalidate to true to check the domain without adding it. The caller must be an organization admin. Verification runs asynchronously and takes up to 24 hours, so read GET /custom_domains for the validation_status when your user returns. The request fails when another Bitly account already holds the domain.
+        /// Add a domain you already own to an organization and queue it for DNS verification. Set prevalidate to true to check the domain without adding it. The caller must be an organization admin. Verification runs asynchronously and can take up to 48 hours, so read GET /custom_domains for the validation_status when your user returns. The request fails when another Bitly account already holds the domain.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">custom domain in validation queue</param>

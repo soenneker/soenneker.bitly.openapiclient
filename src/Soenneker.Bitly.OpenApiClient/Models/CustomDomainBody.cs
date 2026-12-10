@@ -36,6 +36,10 @@ namespace Soenneker.Bitly.OpenApiClient.Models
             else if (parseNode.GetChildNode("https_enabled") is { } nullNodeHttpsEnabled && nullNodeHttpsEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HttpsEnabled = null;
             if (parseNode.GetChildNode("is_active") is null) { _explicitNullValueIsActive = default!; _explicitNullProperties?.Remove("is_active"); }
             else if (parseNode.GetChildNode("is_active") is { } nullNodeIsActive && nullNodeIsActive.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsActive = null;
+            if (parseNode.GetChildNode("is_complimentary") is null) { _explicitNullValueIsComplimentary = default!; _explicitNullProperties?.Remove("is_complimentary"); }
+            else if (parseNode.GetChildNode("is_complimentary") is { } nullNodeIsComplimentary && nullNodeIsComplimentary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsComplimentary = null;
+            if (parseNode.GetChildNode("link_creation_status") is null) { _explicitNullValueLinkCreationStatus = default!; _explicitNullProperties?.Remove("link_creation_status"); }
+            else if (parseNode.GetChildNode("link_creation_status") is { } nullNodeLinkCreationStatus && nullNodeLinkCreationStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LinkCreationStatus = null;
             if (parseNode.GetChildNode("root_redirect") is null) { _explicitNullValueRootRedirect = default!; _explicitNullProperties?.Remove("root_redirect"); }
             else if (parseNode.GetChildNode("root_redirect") is { } nullNodeRootRedirect && nullNodeRootRedirect.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RootRedirect = null;
             if (parseNode.GetChildNode("ssl_autoconfigure_error") is null) { _explicitNullValueSslAutoconfigureError = default!; _explicitNullProperties?.Remove("ssl_autoconfigure_error"); }
@@ -118,6 +122,12 @@ namespace Soenneker.Bitly.OpenApiClient.Models
         /// <summary>The is_active property</summary>
         public bool? IsActive { get => _explicitNullValueIsActive; set { _explicitNullValueIsActive = value; AdditionalData?.Remove("is_active"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_active"); else _explicitNullProperties?.Remove("is_active"); } }
         private bool? _explicitNullValueIsActive = default!;
+        /// <summary>true when Bitly registered this domain as the organization&apos;s complimentary domain</summary>
+        public bool? IsComplimentary { get => _explicitNullValueIsComplimentary; set { _explicitNullValueIsComplimentary = value; AdditionalData?.Remove("is_complimentary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_complimentary"); else _explicitNullProperties?.Remove("is_complimentary"); } }
+        private bool? _explicitNullValueIsComplimentary = default!;
+        /// <summary>whether new links can be created on this domain. `preserve_access` means the domain was chosen to keep at a scheduled downgrade; `disabled` means it is over the plan&apos;s custom domain limit (existing links still redirect)</summary>
+        public global::Soenneker.Bitly.OpenApiClient.Models.CustomDomainBodyLinkCreationStatus? LinkCreationStatus { get => _explicitNullValueLinkCreationStatus; set { _explicitNullValueLinkCreationStatus = value; AdditionalData?.Remove("link_creation_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("link_creation_status"); else _explicitNullProperties?.Remove("link_creation_status"); } }
+        private global::Soenneker.Bitly.OpenApiClient.Models.CustomDomainBodyLinkCreationStatus? _explicitNullValueLinkCreationStatus = default!;
         /// <summary>The root_redirect property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -200,7 +210,7 @@ namespace Soenneker.Bitly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "configuration_last_check_ts", n => { ConfigurationLastCheckTs = n.GetStringValue(); } },
                 { "created", n => { Created = n.GetStringValue(); } },
@@ -211,6 +221,8 @@ namespace Soenneker.Bitly.OpenApiClient.Models
                 { "https_bitlinks", n => { HttpsBitlinks = n.GetBoolValue(); } },
                 { "https_enabled", n => { HttpsEnabled = n.GetBoolValue(); } },
                 { "is_active", n => { IsActive = n.GetBoolValue(); } },
+                { "is_complimentary", n => { IsComplimentary = n.GetBoolValue(); } },
+                { "link_creation_status", n => { var parsed = n.GetEnumValue<global::Soenneker.Bitly.OpenApiClient.Models.CustomDomainBodyLinkCreationStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueLinkCreationStatus = default; _explicitNullProperties?.Remove("link_creation_status"); AdditionalData["link_creation_status"] = unknown; } else { LinkCreationStatus = parsed; AdditionalData.Remove("link_creation_status"); } } },
                 { "root_redirect", n => { RootRedirect = n.GetStringValue(); } },
                 { "ssl_autoconfigure_error", n => { SslAutoconfigureError = n.GetBoolValue(); } },
                 { "ssl_cert", n => { SslCert = n.GetObjectValue<global::Soenneker.Bitly.OpenApiClient.Models.PublicSslCert>(global::Soenneker.Bitly.OpenApiClient.Models.PublicSslCert.CreateFromDiscriminatorValue); } },
@@ -237,6 +249,8 @@ namespace Soenneker.Bitly.OpenApiClient.Models
             writer.WriteBoolValue("https_bitlinks", HttpsBitlinks);
             writer.WriteBoolValue("https_enabled", HttpsEnabled);
             writer.WriteBoolValue("is_active", IsActive);
+            writer.WriteBoolValue("is_complimentary", IsComplimentary);
+            writer.WriteEnumValue<global::Soenneker.Bitly.OpenApiClient.Models.CustomDomainBodyLinkCreationStatus>("link_creation_status", LinkCreationStatus);
             writer.WriteStringValue("root_redirect", RootRedirect);
             writer.WriteBoolValue("ssl_autoconfigure_error", SslAutoconfigureError);
             writer.WriteObjectValue<global::Soenneker.Bitly.OpenApiClient.Models.PublicSslCert>("ssl_cert", SslCert);
