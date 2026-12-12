@@ -14920,7 +14920,15 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The group\u0027s custom domains that can be used to create links."
+          },
+          "disabled_bsds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The group\u0027s disabled custom domains, which can\u0027t be used to create new links. Existing links on them keep working and can be edited. Omitted when there are none."
           }
         }
       },
@@ -23763,7 +23771,15 @@
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "The group\u0027s custom domains that can be used to create links."
+        },
+        "disabled_bsds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The group\u0027s disabled custom domains, which can\u0027t be used to create new links. Existing links on them keep working and can be edited. Omitted when there are none."
         }
       }
     },

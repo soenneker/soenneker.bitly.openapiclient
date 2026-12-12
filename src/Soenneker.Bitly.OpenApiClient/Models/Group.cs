@@ -21,6 +21,8 @@ namespace Soenneker.Bitly.OpenApiClient.Models
             else if (parseNode.GetChildNode("bsds") is { } nullNodeBsds && nullNodeBsds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Bsds = null;
             if (parseNode.GetChildNode("created") is null) { _explicitNullValueCreated = default!; _explicitNullProperties?.Remove("created"); }
             else if (parseNode.GetChildNode("created") is { } nullNodeCreated && nullNodeCreated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Created = null;
+            if (parseNode.GetChildNode("disabled_bsds") is null) { _explicitNullValueDisabledBsds = default!; _explicitNullProperties?.Remove("disabled_bsds"); }
+            else if (parseNode.GetChildNode("disabled_bsds") is { } nullNodeDisabledBsds && nullNodeDisabledBsds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisabledBsds = null;
             if (parseNode.GetChildNode("guid") is null) { _explicitNullValueGuid = default!; _explicitNullProperties?.Remove("guid"); }
             else if (parseNode.GetChildNode("guid") is { } nullNodeGuid && nullNodeGuid.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Guid = null;
             if (parseNode.GetChildNode("is_active") is null) { _explicitNullValueIsActive = default!; _explicitNullProperties?.Remove("is_active"); }
@@ -39,7 +41,7 @@ namespace Soenneker.Bitly.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The bsds property</summary>
+        /// <summary>The group&apos;s custom domains that can be used to create links.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Bsds { get => _explicitNullValueBsds; set { _explicitNullValueBsds = value; AdditionalData?.Remove("bsds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bsds"); else _explicitNullProperties?.Remove("bsds"); } }
@@ -58,6 +60,16 @@ namespace Soenneker.Bitly.OpenApiClient.Models
 #else
         public string Created { get => _explicitNullValueCreated; set { _explicitNullValueCreated = value; AdditionalData?.Remove("created"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created"); else _explicitNullProperties?.Remove("created"); } }
         private string _explicitNullValueCreated = default!;
+#endif
+        /// <summary>The group&apos;s disabled custom domains, which can&apos;t be used to create new links. Existing links on them keep working and can be edited. Omitted when there are none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? DisabledBsds { get => _explicitNullValueDisabledBsds; set { _explicitNullValueDisabledBsds = value; AdditionalData?.Remove("disabled_bsds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disabled_bsds"); else _explicitNullProperties?.Remove("disabled_bsds"); } }
+        private List<string>? _explicitNullValueDisabledBsds = default!;
+#nullable restore
+#else
+        public List<string> DisabledBsds { get => _explicitNullValueDisabledBsds; set { _explicitNullValueDisabledBsds = value; AdditionalData?.Remove("disabled_bsds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disabled_bsds"); else _explicitNullProperties?.Remove("disabled_bsds"); } }
+        private List<string> _explicitNullValueDisabledBsds = default!;
 #endif
         /// <summary>The guid property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -145,10 +157,11 @@ namespace Soenneker.Bitly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "bsds", n => { Bsds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "created", n => { Created = n.GetStringValue(); } },
+                { "disabled_bsds", n => { DisabledBsds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "guid", n => { Guid = n.GetStringValue(); } },
                 { "is_active", n => { IsActive = n.GetBoolValue(); } },
                 { "modified", n => { Modified = n.GetStringValue(); } },
@@ -167,6 +180,7 @@ namespace Soenneker.Bitly.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("bsds", Bsds);
             writer.WriteStringValue("created", Created);
+            writer.WriteCollectionOfPrimitiveValues<string>("disabled_bsds", DisabledBsds);
             writer.WriteStringValue("guid", Guid);
             writer.WriteBoolValue("is_active", IsActive);
             writer.WriteStringValue("modified", Modified);
