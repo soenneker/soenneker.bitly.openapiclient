@@ -17288,6 +17288,18 @@
           },
           "count": {
             "type": "integer"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "the group\u0027s own limit, a separate ceiling under its organization\u0027s limit. -1 means the group has no limit and is bounded only by the organization. 0 is a real limit: the group is blocked from using the feature"
+          },
+          "is_enforced": {
+            "type": "boolean",
+            "description": "whether the group has its own limit for this feature (limit is not -1)"
+          },
+          "is_limited": {
+            "type": "boolean",
+            "description": "whether the group has reached its own limit. This does not reflect the organization\u0027s limit: a group can report false while its organization is limited, and is still blocked in that case"
           }
         }
       },

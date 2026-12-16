@@ -21,6 +21,12 @@ namespace Soenneker.Bitly.OpenApiClient.Models
             else if (parseNode.GetChildNode("count") is { } nullNodeCount && nullNodeCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Count = null;
             if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
             else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
+            if (parseNode.GetChildNode("is_enforced") is null) { _explicitNullValueIsEnforced = default!; _explicitNullProperties?.Remove("is_enforced"); }
+            else if (parseNode.GetChildNode("is_enforced") is { } nullNodeIsEnforced && nullNodeIsEnforced.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsEnforced = null;
+            if (parseNode.GetChildNode("is_limited") is null) { _explicitNullValueIsLimited = default!; _explicitNullProperties?.Remove("is_limited"); }
+            else if (parseNode.GetChildNode("is_limited") is { } nullNodeIsLimited && nullNodeIsLimited.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsLimited = null;
+            if (parseNode.GetChildNode("limit") is null) { _explicitNullValueLimit = default!; _explicitNullProperties?.Remove("limit"); }
+            else if (parseNode.GetChildNode("limit") is { } nullNodeLimit && nullNodeLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Limit = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
         }
@@ -40,6 +46,15 @@ namespace Soenneker.Bitly.OpenApiClient.Models
         public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
         private string _explicitNullValueDescription = default!;
 #endif
+        /// <summary>whether the group has its own limit for this feature (limit is not -1)</summary>
+        public bool? IsEnforced { get => _explicitNullValueIsEnforced; set { _explicitNullValueIsEnforced = value; AdditionalData?.Remove("is_enforced"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_enforced"); else _explicitNullProperties?.Remove("is_enforced"); } }
+        private bool? _explicitNullValueIsEnforced = default!;
+        /// <summary>whether the group has reached its own limit. This does not reflect the organization&apos;s limit: a group can report false while its organization is limited, and is still blocked in that case</summary>
+        public bool? IsLimited { get => _explicitNullValueIsLimited; set { _explicitNullValueIsLimited = value; AdditionalData?.Remove("is_limited"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_limited"); else _explicitNullProperties?.Remove("is_limited"); } }
+        private bool? _explicitNullValueIsLimited = default!;
+        /// <summary>the group&apos;s own limit, a separate ceiling under its organization&apos;s limit. -1 means the group has no limit and is bounded only by the organization. 0 is a real limit: the group is blocked from using the feature</summary>
+        public int? Limit { get => _explicitNullValueLimit; set { _explicitNullValueLimit = value; AdditionalData?.Remove("limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limit"); else _explicitNullProperties?.Remove("limit"); } }
+        private int? _explicitNullValueLimit = default!;
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -73,10 +88,13 @@ namespace Soenneker.Bitly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "count", n => { Count = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
+                { "is_enforced", n => { IsEnforced = n.GetBoolValue(); } },
+                { "is_limited", n => { IsLimited = n.GetBoolValue(); } },
+                { "limit", n => { Limit = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
             };
         }
@@ -89,6 +107,9 @@ namespace Soenneker.Bitly.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("count", Count);
             writer.WriteStringValue("description", Description);
+            writer.WriteBoolValue("is_enforced", IsEnforced);
+            writer.WriteBoolValue("is_limited", IsLimited);
+            writer.WriteIntValue("limit", Limit);
             writer.WriteStringValue("name", Name);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
