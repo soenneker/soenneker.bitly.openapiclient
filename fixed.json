@@ -16348,13 +16348,13 @@
         "properties": {
           "clicks": {
             "type": "integer",
-            "example": 123,
-            "x-faker": "random.number"
+            "x-faker": "random.number",
+            "example": 123
           },
           "value": {
             "type": "string",
-            "example": "bit.ly",
-            "x-faker": "internet.domainName"
+            "x-faker": "internet.domainName",
+            "example": "bit.ly"
           }
         }
       },
