@@ -2,7 +2,7 @@
   "descriptionHash": "5EE164DFE7106D24445E3412FF2EBC204D5618DCDB46D3EBB02E7ECE0875B36633C130B4CFF8C44325795BC1CD33AEF682E0D1DF12188849BBAA0C284802A956",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "BitlyOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Bitly.OpenApiClient",
